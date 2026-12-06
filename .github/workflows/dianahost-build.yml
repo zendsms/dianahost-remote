@@ -1,0 +1,28 @@
+name: Build DianaHost Remote (Windows x64)
+
+# Manual, on-demand build of the white-labeled DianaHost Remote client for
+# Windows x86_64. Calls the trimmed reusable flutter-build.yml, which builds
+# the Flutter client via build.py and publishes an UNSIGNED portable .exe and
+# .msi to a GitHub release (tag below). The self-hosted ID/relay server and
+# public key are baked in at compile time (secrets RS_PUB_KEY / RENDEZVOUS_SERVER,
+# with hardcoded DianaHost fallbacks in libs/hbb_common/src/config.rs).
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload-tag:
+        description: "Release tag to publish the artifacts under"
+        required: false
+        default: "dianahost"
+
+permissions:
+  contents: write
+
+jobs:
+  build-dianahost-remote:
+    uses: ./.github/workflows/flutter-build.yml
+    secrets: inherit
+    with:
+      upload-artifact: true
+      upload-tag: ${{ github.event.inputs.upload-tag || 'dianahost' }}
+      publish-update-metadata: false
