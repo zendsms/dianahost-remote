@@ -3060,8 +3060,14 @@ int versionCmp(String v1, String v2) {
   return bind.versionToNumber(v: v1) - bind.versionToNumber(v: v2);
 }
 
+// DianaHost: user-facing product name shown in window titles, tab bar and
+// About dialog. The internal app name (config dir, uri scheme) is left as-is;
+// only the displayed string is white-labeled.
+const String kDianaHostDisplayName = 'DianaHost Remote';
+
 String getWindowName({WindowType? overrideType}) {
-  final name = bind.mainGetAppNameSync();
+  final rawName = bind.mainGetAppNameSync();
+  final name = rawName == 'RustDesk' ? kDianaHostDisplayName : rawName;
   switch (overrideType ?? kWindowType) {
     case WindowType.Main:
       return name;
